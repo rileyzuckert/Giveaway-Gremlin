@@ -1,5 +1,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
+
+// Vite automatically adds the GitHub Pages repository path.
 const GREMLIN_IMAGE = `${import.meta.env.BASE_URL}assets/gremlin.png`;
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -47,9 +49,6 @@ const FAQS = [
 
 const REPOSITORY = "https://github.com/rileyzuckert/Book-Giveaway-Entry-Automation";
 const GUIDE = `${REPOSITORY}/blob/main/README-SETUP.md`;
-
-// Vite automatically adds the GitHub Pages repository path.
-const GREMLIN_IMAGE = `${import.meta.env.BASE_URL}assets/gremlin.png`;
 
 type Errors = Partial<Record<"day" | "time" | "formats" | "country" | "username", string>>;
 
@@ -267,7 +266,6 @@ function SetupGuide() {
         notifications (using the free ntfy app).
       </p>
 
-      {/* All four setup steps now display in one vertical column. */}
       <div
         className="steps"
         style={{
@@ -346,7 +344,7 @@ function SetupGuide() {
           <span className="number">4</span>
           <div>
             <h3>Sign in once</h3>
-            <p>
+            <p style={{ color: "#574a32" }}>
               A browser window opens. If you see an “I’m not a robot” security question, click it
               yourself.
             </p>
@@ -460,3 +458,4 @@ export default function App() {
     </main>
   );
 }
+
