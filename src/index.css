@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 @font-face {
@@ -47,11 +48,13 @@
     min-width: 320px;
     min-height: 100dvh;
   }
+
   button,
   select,
   input {
     font: inherit;
   }
+
   a {
     color: inherit;
   }
@@ -61,6 +64,7 @@
   min-height: 100dvh;
   padding: 16px;
 }
+
 .site-grid {
   display: grid;
   grid-template-columns: minmax(0, 616px) minmax(0, 616px);
@@ -69,15 +73,18 @@
   margin: 0 auto;
   align-items: start;
 }
+
 .settings-column {
   position: sticky;
   top: 16px;
 }
+
 .content-column {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
+
 .settings-card,
 .hero,
 .setup-card,
@@ -85,6 +92,7 @@
 footer {
   border-radius: 24px;
 }
+
 .settings-card,
 .setup-card,
 .faq-card {
@@ -98,42 +106,50 @@ footer {
   flex-direction: column;
   gap: 15px;
 }
+
 .settings-card header h2 {
   font-family: "Instrument Sans:SemiBold", sans-serif;
   font-size: 28px;
   line-height: 36px;
 }
+
 .settings-card header p {
   color: #574a32;
   font-size: 16px;
   line-height: 24px;
   margin-top: 8px;
 }
+
 .settings-card label,
 .settings-card fieldset {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+
 .settings-card label > span,
 .settings-card legend {
   font-family: "Instrument Sans:Medium", sans-serif;
   font-size: 14px;
   line-height: 20px;
 }
+
 .settings-card legend em {
   font-family: "Instrument Sans:Italic", sans-serif;
   font-style: italic;
 }
+
 .schedule-fields,
 .format-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
+
 .format-options {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
 .settings-card select,
 .settings-card input[type="text"],
 .settings-card input:not([type]) {
@@ -145,9 +161,11 @@ footer {
   padding: 0 15px;
   color: #3c2f14;
 }
+
 .settings-card select {
   appearance: auto;
 }
+
 .backup {
   padding: 16px;
   border-radius: 12px;
@@ -156,10 +174,12 @@ footer {
   font-size: 14px;
   line-height: 20px;
 }
+
 .backup strong {
   font-family: "Instrument Sans:Medium", sans-serif;
   font-weight: 500;
 }
+
 .check-option {
   height: 48px;
   flex-direction: row !important;
@@ -170,6 +190,7 @@ footer {
   background: #fffdf7;
   cursor: pointer;
 }
+
 .check-option input {
   appearance: none;
   width: 24px;
@@ -179,19 +200,23 @@ footer {
   display: grid;
   place-items: center;
 }
+
 .check-option input:checked {
   background: #ab5c39;
 }
+
 .check-option input:checked::after {
   content: "✓";
   color: #fffdf7;
   line-height: 1;
 }
+
 .error {
   min-height: 16px;
   color: #913f29;
   font-size: 12px;
 }
+
 .primary-button {
   min-height: 56px;
   border: 1px solid #763b25;
@@ -206,18 +231,20 @@ footer {
   padding: 12px 18px;
   box-shadow: 0 2px 4px rgba(60, 47, 20, 0.14);
   text-decoration: none;
-  transition:
-    transform 0.18s,
-    background 0.18s;
+  transition: transform 0.18s, background 0.18s;
 }
+
 .primary-button:hover {
   background: #934b2e;
   transform: translateY(-1px);
 }
+
 .settings-card > .primary-button {
   margin-top: auto;
   width: 100%;
 }
+
+/* HERO */
 
 .hero {
   min-height: 408px;
@@ -230,6 +257,7 @@ footer {
   position: relative;
   overflow: hidden;
 }
+
 .hero h1,
 .section-heading h2,
 .faq-card h2 {
@@ -237,20 +265,24 @@ footer {
   font-weight: 400;
   text-transform: uppercase;
 }
+
 .hero h1 {
   font-size: 48px;
   line-height: 56px;
 }
+
 .hero p {
   font-size: 16px;
   line-height: 24px;
   margin-top: 6px;
 }
+
 .hero-download {
   align-self: end;
   height: 166px;
   position: relative;
 }
+
 .hero-download .download-gremlin {
   position: absolute;
   width: 143px;
@@ -262,6 +294,7 @@ footer {
   pointer-events: none;
   filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
 }
+
 .hero-download .primary-button {
   position: absolute;
   inset: auto 0 0;
@@ -269,26 +302,32 @@ footer {
   z-index: 1;
 }
 
+/* SETUP GUIDE */
+
 .setup-card {
   padding: 32px;
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
+
 .section-heading {
   text-align: center;
 }
+
 .section-heading h2,
 .faq-card h2 {
   font-size: 32px;
   line-height: 40px;
 }
+
 .section-heading p {
   margin-top: 16px;
   color: #763b25;
   font-family: "Instrument Sans:Medium", sans-serif;
   line-height: 24px;
 }
+
 .need-box {
   padding: 16px;
   border-radius: 12px;
@@ -296,27 +335,40 @@ footer {
   color: #574a32;
   line-height: 24px;
 }
+
+/* CHANGED: All four steps are full-width rows */
+
 .steps {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
   gap: 16px;
 }
+
 .step {
   display: flex;
   gap: 16px;
   align-items: flex-start;
+  width: 100%;
   padding: 24px;
   border-radius: 12px;
   background: #f7f3e8;
 }
+
+/* Prevent old column placement rules from affecting the rows */
+
+.step-one,
+.step-two,
 .step-three,
 .step-four {
   grid-column: 1 / -1;
 }
+
 .step-four {
   background: transparent;
   color: #3c2f14;
 }
+
 .number {
   flex: 0 0 40px;
   height: 40px;
@@ -328,26 +380,31 @@ footer {
   font-family: "Instrument Sans:SemiBold", sans-serif;
   font-size: 20px;
 }
+
 .step h3 {
   font-family: "Instrument Sans:SemiBold", sans-serif;
   font-size: 20px;
   line-height: 28px;
   margin-bottom: 8px;
 }
+
 .step p {
   color: #574a32;
   font-size: 16px;
   line-height: 24px;
 }
+
 .step-four p {
   color: #fffdf7;
 }
+
 .step a,
 .guide-link a,
 .faq-answer a {
   color: #763b25;
   text-decoration: underline;
 }
+
 .computer-details {
   margin-top: 8px;
   border-radius: 12px;
@@ -355,6 +412,7 @@ footer {
   color: #763b25;
   padding: 8px 16px;
 }
+
 .computer-details button {
   width: 100%;
   min-height: 48px;
@@ -365,13 +423,16 @@ footer {
   font-family: "Instrument Sans:Medium", sans-serif;
   cursor: pointer;
 }
+
 .details-answer {
   padding: 0 0 8px;
 }
+
 .details-answer p {
   font-size: 14px;
   margin-top: 8px;
 }
+
 .done {
   background: #c3c799;
   color: #3c2f14;
@@ -382,9 +443,11 @@ footer {
   gap: 8px;
   margin-top: 8px;
 }
+
 .done strong {
   font-size: 18px;
 }
+
 .guide-link {
   display: flex;
   flex-direction: column;
@@ -392,6 +455,7 @@ footer {
   color: #574a32;
   line-height: 24px;
 }
+
 .guide-link a {
   min-height: 48px;
   border: 1px solid #79694c;
@@ -401,17 +465,22 @@ footer {
   font-family: "Instrument Sans:Medium", sans-serif;
 }
 
+/* FAQ */
+
 .faq-card {
   padding: 32px;
 }
+
 .faq-card h2 {
   text-align: center;
   margin-bottom: 24px;
 }
+
 .faq-item {
   border-bottom: 1px solid #d1c7b4;
   overflow: hidden;
 }
+
 .faq-item > button {
   width: 100%;
   min-height: 56px;
@@ -426,6 +495,7 @@ footer {
   line-height: 24px;
   cursor: pointer;
 }
+
 .faq-item > button span:last-child {
   color: #763b25;
   width: 24px;
@@ -433,26 +503,33 @@ footer {
   font-family: "Instrument Sans:Regular", sans-serif;
   font-size: 20px;
 }
+
 .faq-answer {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 220ms ease-in-out;
 }
+
 .faq-answer > div {
   overflow: hidden;
 }
+
 .faq-answer.open {
   grid-template-rows: 1fr;
 }
+
 .faq-answer p {
   color: #574a32;
   line-height: 24px;
   padding: 0 32px 16px 0;
 }
+
 .faq-answer a {
   display: inline-block;
   margin: -8px 0 16px;
 }
+
+/* FOOTER */
 
 footer {
   background: #c3c799;
@@ -465,12 +542,15 @@ footer {
   align-items: center;
   gap: 8px;
 }
+
 footer a {
   text-decoration: none;
 }
+
 footer a:hover {
   text-decoration: underline;
 }
+
 footer img {
   width: 40px;
   height: 38px;
@@ -478,45 +558,59 @@ footer img {
   margin-top: 8px;
 }
 
+/* TABLET */
+
 @media (max-width: 860px) {
   .site-grid {
     grid-template-columns: 1fr;
     max-width: 616px;
   }
+
   .settings-column {
     position: static;
   }
+
   .settings-card {
     min-height: auto;
   }
+
   .content-column {
     display: contents;
   }
+
   .settings-column {
     order: 2;
   }
+
   .hero {
     order: 1;
   }
+
   .setup-card {
     order: 3;
   }
+
   .faq-card {
     order: 4;
   }
+
   footer {
     order: 5;
   }
 }
 
+/* MOBILE */
+
 @media (max-width: 560px) {
   .site-shell {
     padding: 8px;
   }
+
   .site-grid,
   .content-column {
     gap: 8px;
   }
+
   .settings-card,
   .hero,
   .setup-card,
@@ -524,59 +618,73 @@ footer img {
   footer {
     border-radius: 16px;
   }
+
   .settings-card,
   .setup-card,
   .faq-card,
   footer {
     padding: 24px;
   }
+
   .settings-card {
     gap: 12px;
   }
+
   .schedule-fields {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
+
   .format-options {
     grid-template-columns: 1fr;
     gap: 8px;
   }
+
   .error {
     min-height: 0;
   }
+
   .hero {
     min-height: 390px;
     padding: 28px 20px 24px;
   }
+
   .hero h1 {
     font-size: 38px;
     line-height: 44px;
   }
+
   .hero-download {
     height: 153px;
   }
+
   .hero-download .download-gremlin {
     width: 128px;
     height: 123px;
     left: -2px;
     bottom: 43px;
   }
+
   .steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+
   .step-one,
   .step-two,
   .step-three,
   .step-four {
-    grid-column: 1;
+    grid-column: 1 / -1;
   }
+
   .step {
     padding: 18px;
   }
+
   .step-one,
   .step-two {
     flex-direction: column;
   }
+
   .faq-answer p {
     padding-right: 0;
   }
@@ -586,10 +694,12 @@ footer img {
   .schedule-fields {
     grid-template-columns: 1fr;
   }
+
   .hero h1 {
     font-size: 34px;
     line-height: 40px;
   }
+
   .settings-card,
   .setup-card,
   .faq-card,
