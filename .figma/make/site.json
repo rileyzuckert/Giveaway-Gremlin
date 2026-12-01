@@ -1,0 +1,9 @@
+
+{
+  "title": "Giveaway Gremlin",
+  "description": "Your guide to discovering and entering book giveaways.",
+  "language": "en",
+  "robots": {
+    "index": true
+  }
+}
