@@ -314,8 +314,8 @@ footer {
   grid-column: 1 / -1;
 }
 .step-four {
-  background: #3c2f14;
-  color: #fffdf7;
+  background: transparent;
+  color: #3c2f14;
 }
 .number {
   flex: 0 0 40px;
