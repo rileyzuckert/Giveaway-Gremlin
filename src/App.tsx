@@ -1,8 +1,10 @@
+
 import { FormEvent, useMemo, useState } from "react";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const TIMES = ["8:00 AM", "9:00 AM", "10:00 AM", "12:00 PM", "3:00 PM", "5:00 PM"];
 const FORMATS = ["Print", "Audio", "Digital"];
+
 const COUNTRIES = [
   "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo (Congo-Brazzaville)", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czechia", "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Holy See", "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Ivory Coast", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau", "Palestine State", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Qatar", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe",
 ];
@@ -10,18 +12,15 @@ const COUNTRIES = [
 const FAQS = [
   {
     question: "Is Giveaway Gremlin really free?",
-    answer:
-      "Yes! Giveaway Gremlin is free and open source under the BSD-3 license. No ads or trials ever.",
+    answer: "Yes! Giveaway Gremlin is free and open source under the BSD-3 license. No ads or trials ever.",
   },
   {
     question: "Which computers can I use?",
-    answer:
-      "Downloadable on Mac, Windows, and Linux. Mac has the most testing, so let me know what you find as Windows and Linux get more real-world use.",
+    answer: "Downloadable on Mac, Windows, and Linux. Mac has the most testing, so let me know what you find as Windows and Linux get more real-world use.",
   },
   {
     question: "What is the privacy policy?",
-    answer:
-      "Giveaway Gremlin only runs on your computer. That means your login and the choices you make never leave it. The Giveaway Gremlin only talks to Storygraph and to the ntfy server that delivers your personal notifications.",
+    answer: "Giveaway Gremlin only runs on your computer. That means your login and the choices you make never leave it. The Giveaway Gremlin only talks to Storygraph and to the ntfy server that delivers your personal notifications.",
     link: {
       text: "Read the full Privacy Policy.",
       href: "https://github.com/rileyzuckert/Book-Giveaway-Entry-Automation/tree/main#privacy-policy",
@@ -29,28 +28,27 @@ const FAQS = [
   },
   {
     question: 'How does it navigate around the "I\'m not a robot" check?',
-    answer:
-      "As you set up Giveaway Gremlin, Storygraph may show that security step at its first sign in. Follow it as normal as our Gremlin cannot solve or bypass this by itself. If the security check comes back later, Giveaway Gremlin sends you an ntfy notification and you can repeat the practice run to fix it.",
+    answer: "As you set up Giveaway Gremlin, Storygraph may show that security step at its first sign in. Follow it as normal as our Gremlin cannot solve or bypass this by itself. If the security check comes back later, Giveaway Gremlin sends you an ntfy notification and you can repeat the practice run to fix it.",
   },
   {
     question: "What if my computer is off or asleep during a scheduled run?",
-    answer:
-      "No worries if your computer is asleep, even our technology needs its beauty rest. The run happens the next time the computer wakes, with the backup tries as extra measures. If your computer is fully shut down at every try, the week is skipped.",
+    answer: "No worries if your computer is asleep, even our technology needs its beauty rest. The run happens the next time the computer wakes, with the backup tries as extra measures. If your computer is fully shut down at every try, the week is skipped.",
   },
   {
     question: "How do I turn Giveaway Gremlin off?",
-    answer:
-      "Run the setup wizard with the uninstall option, or delete the scheduled task. Then delete the folder you saved to your computer to remove everything, including your saved login. Not sure why you’d do this unless you hate me, though…",
+    answer: "Run the setup wizard with the uninstall option, or delete the scheduled task. Then delete the folder you saved to your computer to remove everything, including your saved login. Not sure why you’d do this unless you hate me, though…",
   },
   {
     question: "Will Storygraph mind?",
-    answer:
-      "This is an unofficial tool, and automating your account may go against StoryGraph’s terms. They could limit accounts that use automation. Read their terms and use it at your own risk. That’s also why it runs once a week and moves at a slow, human pace.",
+    answer: "This is an unofficial tool, and automating your account may go against StoryGraph’s terms. They could limit accounts that use automation. Read their terms and use it at your own risk. That’s also why it runs once a week and moves at a slow, human pace.",
   },
 ];
 
 const REPOSITORY = "https://github.com/rileyzuckert/Book-Giveaway-Entry-Automation";
 const GUIDE = `${REPOSITORY}/blob/main/README-SETUP.md`;
+
+// Vite automatically adds the GitHub Pages repository path.
+const GREMLIN_IMAGE = `${import.meta.env.BASE_URL}assets/828d6.png`;
 
 type Errors = Partial<Record<"day" | "time" | "formats" | "country" | "username", string>>;
 
@@ -74,13 +72,17 @@ function SettingsForm() {
 
   function submit(event: FormEvent) {
     event.preventDefault();
+
     const next: Errors = {};
+
     if (!day) next.day = "Choose a day.";
     if (!time) next.time = "Choose a time.";
     if (!formats.length) next.formats = "Choose at least one format.";
     if (!country) next.country = "Choose a country.";
     if (!username.trim()) next.username = "Enter your Storygraph username.";
+
     setErrors(next);
+
     if (Object.keys(next).length) return;
 
     const content = JSON.stringify(
@@ -93,11 +95,14 @@ function SettingsForm() {
       null,
       2,
     );
+
     const url = URL.createObjectURL(new Blob([content], { type: "application/json" }));
     const link = document.createElement("a");
+
     link.href = url;
     link.download = "gremlin-settings.json";
     link.click();
+
     URL.revokeObjectURL(url);
   }
 
@@ -126,6 +131,7 @@ function SettingsForm() {
           </select>
           <small className="error">{errors.day}</small>
         </label>
+
         <label>
           <span>Start time</span>
           <select
@@ -154,6 +160,7 @@ function SettingsForm() {
         <legend>
           Prize formats <em>choose at least one</em>
         </legend>
+
         <div className="format-options">
           {FORMATS.map((format) => (
             <label key={format} className="check-option">
@@ -173,6 +180,7 @@ function SettingsForm() {
             </label>
           ))}
         </div>
+
         <small className="error">{errors.formats}</small>
       </fieldset>
 
@@ -227,12 +235,14 @@ function Hero() {
         </h1>
         <p>Free, open-source Storygraph giveaway entry machine</p>
       </div>
+
       <div className="hero-download">
         <img
           className="download-gremlin"
-          src="/assets/828d6.png"
+          src={GREMLIN_IMAGE}
           alt="A small gremlin happily reading a book"
         />
+
         <a className="primary-button" href={REPOSITORY} target="_blank" rel="noreferrer">
           Download for Mac, Windows, or Linux
         </a>
@@ -243,18 +253,29 @@ function Hero() {
 
 function SetupGuide() {
   const [detailsOpen, setDetailsOpen] = useState(false);
+
   return (
     <section className="setup-card" aria-labelledby="setup-title">
       <header className="section-heading">
         <h2 id="setup-title">One setup, endless entries</h2>
         <p>Set up takes around 10 minutes.</p>
       </header>
+
       <p className="need-box">
         <strong>You’ll need:</strong> a StoryGraph account, a computer, and a phone for
         notifications (using the free ntfy app).
       </p>
 
-      <div className="steps">
+      {/* All four setup steps now display in one vertical column. */}
+      <div
+        className="steps"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 1fr)",
+          width: "100%",
+          gap: "16px",
+        }}
+      >
         <article className="step step-one">
           <span className="number">1</span>
           <div>
@@ -265,6 +286,7 @@ function SetupGuide() {
             </p>
           </div>
         </article>
+
         <article className="step step-two">
           <span className="number">2</span>
           <div>
@@ -279,6 +301,7 @@ function SetupGuide() {
             </p>
           </div>
         </article>
+
         <article className="step step-three">
           <span className="number">3</span>
           <div>
@@ -287,6 +310,7 @@ function SetupGuide() {
               Double-click the installer in the folder. It asks for your StoryGraph login (saved
               only on your computer), sets up phone notifications, and creates your weekly schedule.
             </p>
+
             <div className="computer-details">
               <button
                 type="button"
@@ -296,6 +320,7 @@ function SetupGuide() {
                 <span>Details by computer:</span>
                 <span>{detailsOpen ? "−" : "+"}</span>
               </button>
+
               {detailsOpen && (
                 <div className="details-answer">
                   <p>
@@ -315,6 +340,7 @@ function SetupGuide() {
             </div>
           </div>
         </article>
+
         <article className="step step-four">
           <span className="number">4</span>
           <div>
@@ -323,6 +349,7 @@ function SetupGuide() {
               A browser window opens. If you see an “I’m not a robot” security question, click it
               yourself.
             </p>
+
             <div className="done">
               <strong>Now you’re done!</strong>
               <span>You’ll get a notification on your phone each week.</span>
@@ -330,6 +357,7 @@ function SetupGuide() {
           </div>
         </article>
       </div>
+
       <div className="guide-link">
         <p>Stuck? The full setup guide has every step and troubleshooting.</p>
         <a href={GUIDE} target="_blank" rel="noreferrer">
@@ -342,12 +370,15 @@ function SetupGuide() {
 
 function Faq() {
   const [open, setOpen] = useState<number | null>(null);
+
   return (
     <section className="faq-card" aria-labelledby="faq-title">
       <h2 id="faq-title">FAQ</h2>
+
       <div>
         {FAQS.map((item, index) => {
           const isOpen = open === index;
+
           return (
             <article className="faq-item" key={item.question}>
               <button
@@ -358,9 +389,11 @@ function Faq() {
                 <span>{item.question}</span>
                 <span aria-hidden="true">{isOpen ? "−" : "+"}</span>
               </button>
+
               <div className={`faq-answer ${isOpen ? "open" : ""}`}>
                 <div>
                   <p>{item.answer}</p>
+
                   {item.link && (
                     <a href={item.link.href} target="_blank" rel="noreferrer">
                       {item.link.text}
@@ -389,7 +422,9 @@ function Footer() {
           Storygraph @rileyzuckert
         </a>
       </p>
+
       <p>© 2026 Riley Zuckert (rileyzuckert)</p>
+
       <p>
         <a href={`${REPOSITORY}#disclaimers`} target="_blank" rel="noreferrer">
           Disclaimers
@@ -400,7 +435,8 @@ function Footer() {
         </a>{" "}
         / See more from rileyzuckert
       </p>
-      <img src="/assets/828d6.png" alt="" />
+
+      <img src={GREMLIN_IMAGE} alt="" />
     </footer>
   );
 }
@@ -412,6 +448,7 @@ export default function App() {
         <aside className="settings-column">
           <SettingsForm />
         </aside>
+
         <div className="content-column">
           <Hero />
           <SetupGuide />
