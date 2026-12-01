@@ -62,14 +62,16 @@
 
 .site-shell {
   min-height: 100dvh;
+  width: 100%;
   padding: 16px;
 }
 
 .site-grid {
   display: grid;
-  grid-template-columns: minmax(0, 616px) minmax(0, 616px);
-  gap: 16px;
-  max-width: 1248px;
+  grid-template-columns: minmax(320px, 0.8fr) minmax(0, 1.2fr);
+  gap: 24px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
   align-items: start;
 }
@@ -362,6 +364,7 @@ footer {
 .step-three,
 .step-four {
   grid-column: 1 / -1;
+  width: 100%;
 }
 
 .step-four {
@@ -562,9 +565,10 @@ footer img {
 
 @media (max-width: 860px) {
   .site-grid {
-    grid-template-columns: 1fr;
-    max-width: 616px;
-  }
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 900px;
+}
 
   .settings-column {
     position: static;
