@@ -1,5 +1,6 @@
 
 import { FormEvent, useMemo, useState } from "react";
+const GREMLIN_IMAGE = `${import.meta.env.BASE_URL}assets/gremlin.png`;
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const TIMES = ["8:00 AM", "9:00 AM", "10:00 AM", "12:00 PM", "3:00 PM", "5:00 PM"];
@@ -48,7 +49,7 @@ const REPOSITORY = "https://github.com/rileyzuckert/Book-Giveaway-Entry-Automati
 const GUIDE = `${REPOSITORY}/blob/main/README-SETUP.md`;
 
 // Vite automatically adds the GitHub Pages repository path.
-const GREMLIN_IMAGE = `${import.meta.env.BASE_URL}assets/828d6.png`;
+const GREMLIN_IMAGE = `${import.meta.env.BASE_URL}assets/gremlin.png`;
 
 type Errors = Partial<Record<"day" | "time" | "formats" | "country" | "username", string>>;
 
