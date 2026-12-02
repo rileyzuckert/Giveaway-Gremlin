@@ -108,13 +108,13 @@ footer {
   border-radius: 24px;
 }
 
-/* SETTINGS PANEL */
-
 .settings-card,
 .setup-card,
 .faq-card {
   background: #f7f3e8;
 }
+
+/* SETTINGS PANEL */
 
 .settings-card {
   min-height: calc(100dvh - 32px);
@@ -302,6 +302,8 @@ footer {
   position: relative;
 }
 
+/* ANIMATED GREMLIN */
+
 .hero-download .download-gremlin {
   position: absolute;
   width: 143px;
@@ -311,6 +313,7 @@ footer {
   bottom: 43px;
   z-index: 2;
   pointer-events: none;
+  background: transparent;
   filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
 }
 
@@ -356,7 +359,7 @@ footer {
   line-height: 24px;
 }
 
-/* ALL FOUR STEPS: FULL-WIDTH ROWS */
+/* ALL FOUR SETUP STEPS: FULL-WIDTH ROWS */
 
 .steps {
   display: grid;
@@ -415,7 +418,7 @@ footer {
   line-height: 24px;
 }
 
-/* FIX: STEP FOUR TEXT MUST BE DARK, NOT WHITE */
+/* STEP FOUR TEXT COLOR FIX */
 
 .step-four p {
   color: #574a32;
