@@ -1,8 +1,8 @@
 
 import { FormEvent, useMemo, useState } from "react";
 
-// Vite automatically adds the GitHub Pages repository path.
 const GREMLIN_IMAGE = `${import.meta.env.BASE_URL}assets/gremlin.png`;
+const GREMLIN_VIDEO = `${import.meta.env.BASE_URL}assets/gremlin-animation-transparent-cropped.webm`;
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const TIMES = ["8:00 AM", "9:00 AM", "10:00 AM", "12:00 PM", "3:00 PM", "5:00 PM"];
@@ -74,7 +74,6 @@ function SettingsForm() {
     event.preventDefault();
 
     const next: Errors = {};
-
     if (!day) next.day = "Choose a day.";
     if (!time) next.time = "Choose a time.";
     if (!formats.length) next.formats = "Choose at least one format.";
@@ -102,7 +101,6 @@ function SettingsForm() {
     link.href = url;
     link.download = "gremlin-settings.json";
     link.click();
-
     URL.revokeObjectURL(url);
   }
 
@@ -160,7 +158,6 @@ function SettingsForm() {
         <legend>
           Prize formats <em>choose at least one</em>
         </legend>
-
         <div className="format-options">
           {FORMATS.map((format) => (
             <label key={format} className="check-option">
@@ -180,7 +177,6 @@ function SettingsForm() {
             </label>
           ))}
         </div>
-
         <small className="error">{errors.formats}</small>
       </fieldset>
 
@@ -237,11 +233,18 @@ function Hero() {
       </div>
 
       <div className="hero-download">
-        <img
+        <video
           className="download-gremlin"
-          src={GREMLIN_IMAGE}
-          alt="A small gremlin happily reading a book"
-        />
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster={GREMLIN_IMAGE}
+          aria-label="Gremlin reading a book"
+        >
+          <source src={GREMLIN_VIDEO} type="video/webm" />
+        </video>
 
         <a className="primary-button" href={REPOSITORY} target="_blank" rel="noreferrer">
           Download for Mac, Windows, or Linux
@@ -266,15 +269,7 @@ function SetupGuide() {
         notifications (using the free ntfy app).
       </p>
 
-      <div
-        className="steps"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 1fr)",
-          width: "100%",
-          gap: "16px",
-        }}
-      >
+      <div className="steps">
         <article className="step step-one">
           <span className="number">1</span>
           <div>
@@ -344,11 +339,10 @@ function SetupGuide() {
           <span className="number">4</span>
           <div>
             <h3>Sign in once</h3>
-            <p style={{ color: "#574a32" }}>
+            <p>
               A browser window opens. If you see an “I’m not a robot” security question, click it
               yourself.
             </p>
-
             <div className="done">
               <strong>Now you’re done!</strong>
               <span>You’ll get a notification on your phone each week.</span>
@@ -458,4 +452,3 @@ export default function App() {
     </main>
   );
 }
-
