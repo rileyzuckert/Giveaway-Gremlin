@@ -302,7 +302,7 @@ footer {
   position: relative;
 }
 
-/* ANIMATED GREMLIN */
+/* STATIC GREMLIN IMAGE */
 
 .hero-download .download-gremlin {
   position: absolute;
@@ -359,7 +359,7 @@ footer {
   line-height: 24px;
 }
 
-/* ALL FOUR SETUP STEPS: FULL-WIDTH ROWS */
+/* ALL FOUR SETUP STEPS */
 
 .steps {
   display: grid;
@@ -370,8 +370,9 @@ footer {
 
 .step {
   display: flex;
-  gap: 16px;
+  flex-direction: row;
   align-items: flex-start;
+  gap: 16px;
   width: 100%;
   min-width: 0;
   padding: 24px;
@@ -386,23 +387,31 @@ footer {
   grid-column: 1 / -1;
   width: 100%;
   min-width: 0;
+  background: #f7f3e8;
 }
 
-.step-four {
-  background: transparent;
-  color: #574a32;
+.step > div {
+  flex: 1;
+  min-width: 0;
 }
 
 .number {
+  box-sizing: border-box;
   flex: 0 0 40px;
+  width: 40px;
+  min-width: 40px;
   height: 40px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 8px;
   background: #ab5c39;
   color: #fffdf7;
   font-family: "Instrument Sans:SemiBold", sans-serif;
   font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
 }
 
 .step h3 {
@@ -417,8 +426,6 @@ footer {
   font-size: 16px;
   line-height: 24px;
 }
-
-/* STEP FOUR TEXT COLOR FIX */
 
 .step-four p {
   color: #574a32;
@@ -693,8 +700,18 @@ footer img {
     bottom: 43px;
   }
 
+  /* Keep all four setup cards consistent on mobile. */
+
   .steps {
     grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .step {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
   }
 
   .step-one,
@@ -704,13 +721,11 @@ footer img {
     grid-column: 1 / -1;
   }
 
-  .step {
-    padding: 18px;
-  }
-
-  .step-one,
-  .step-two {
-    flex-direction: column;
+  .number {
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
   }
 
   .faq-answer p {
