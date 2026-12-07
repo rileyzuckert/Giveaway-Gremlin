@@ -2,7 +2,6 @@
 import { FormEvent, useMemo, useState } from "react";
 
 const GREMLIN_IMAGE = `${import.meta.env.BASE_URL}assets/gremlin.png`;
-const GREMLIN_VIDEO = `${import.meta.env.BASE_URL}assets/gremlin-animation-transparent-cropped.webm`;
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const TIMES = ["8:00 AM", "9:00 AM", "10:00 AM", "12:00 PM", "3:00 PM", "5:00 PM"];
@@ -233,18 +232,11 @@ function Hero() {
       </div>
 
       <div className="hero-download">
-        <video
+        <img
           className="download-gremlin"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster={GREMLIN_IMAGE}
-          aria-label="Gremlin reading a book"
-        >
-          <source src={GREMLIN_VIDEO} type="video/webm" />
-        </video>
+          src={GREMLIN_IMAGE}
+          alt="A small gremlin happily reading a book"
+        />
 
         <a className="primary-button" href={REPOSITORY} target="_blank" rel="noreferrer">
           Download for Mac, Windows, or Linux
