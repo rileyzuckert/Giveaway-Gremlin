@@ -1,7 +1,7 @@
 # Giveaway-Gremlin
 Site hosting automated book giveaway entry instructions/downloads.
 
-* ### Licensing & Attribution
+## Licensing & Attribution
 
 - **Source Code:** Licensed under the [BSD 3-Clause License](https://github.com/rileyzuckert/Giveaway-Gremlin/blob/main/LICENSE). You are free to use, modify, and redistribute the code in accordance with the license terms.
 - **Brand Identity & Creative Assets:** The Giveaway Gremlin name, logos, illustrations, character artwork, and other original brand assets are © 2026 Riley Zuckert. All rights reserved. These materials may not be reproduced, redistributed, or used commercially without permission. See [ASSETS-LICENSE.md](https://github.com/rileyzuckert/Giveaway-Gremlin/blob/main/ASSETS-LICENSE.md) for details.
