@@ -1,5 +1,5 @@
 # Giveaway-Gremlin
-Site hosting automated book giveaway entry instructions/downloads.
+Site hosting Giveaway Gremlin, for automated book giveaway entry instructions/downloads.
 
 ## Licensing & Attribution
 
